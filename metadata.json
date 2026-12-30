@@ -1,0 +1,6 @@
+{
+  "name": "VÉRTICE",
+  "description": "Tienda editorial de ropa urbana contemporánea enfocada en cortes Slim Fit, Tapered Slim y overshirts estructurados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

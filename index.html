@@ -1,0 +1,2803 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VÉRTICE — Ropa urbana y patronaje contemporáneo</title>
+    <meta
+      name="description"
+      content="Tienda editorial de ropa urbana contemporánea enfocada en cortes Slim Fit, Tapered Slim y overshirts estructurados."
+    />
+    <meta property="og:title" content="VÉRTICE — Ropa urbana y patronaje contemporáneo" />
+    <meta
+      property="og:description"
+      content="Tienda editorial de ropa urbana contemporánea enfocada en cortes Slim Fit, Tapered Slim y overshirts estructurados."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tipografía editorial ligera (Archivo + Plus Jakarta Sans) con respaldo del sistema -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =====================================================================
+         VÉRTICE — Sistema de diseño y variables CSS
+         Paleta editorial clara (#F7F7F5) con acentos en negro mate (#141413)
+         ===================================================================== */
+      :root {
+        --bg-canvas: #f7f7f5;
+        --bg-surface: #eeeeea;
+        --bg-card: #f2f2ee;
+        --bg-elevated: #ffffff;
+        --ink-primary: #141413;
+        --ink-secondary: #4e4e4a;
+        --ink-muted: #6e6e68;
+        --border-hairline: rgba(20, 20, 19, 0.11);
+        --border-strong: rgba(20, 20, 19, 0.28);
+        --accent-matte: #141413;
+        --accent-hover: #2d2d2a;
+        --accent-contrast: #f7f7f5;
+        --whatsapp-ink: #141413;
+        --whatsapp-hover: #075e54;
+
+        --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+        --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+        --radius-sharp: 2px;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --header-height: 64px;
+        --container-max: 1280px;
+      }
+
+      /* Reseteo semántico mínimo */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        color: var(--ink-primary);
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+
+      body.no-scroll {
+        overflow: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button,
+      input,
+      select,
+      a {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+        padding: 0;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ink-primary);
+        outline-offset: 2px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: 20px;
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          padding-inline: 36px;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .container {
+          padding-inline: 48px;
+        }
+      }
+
+      /* =====================================================================
+         Cabecera fija — Contrato limpio de 3 zonas (<= 64px altura móvil)
+         ===================================================================== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: var(--header-height);
+        background-color: rgba(247, 247, 245, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-hairline);
+        transition: border-color 180ms var(--ease-out);
+      }
+
+      .header-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.05rem;
+        letter-spacing: 0.14em;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        color: var(--ink-primary);
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 28px;
+      }
+
+      @media (min-width: 768px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+
+      .nav-links a {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        position: relative;
+        padding-block: 4px;
+        transition: color 180ms var(--ease-out);
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background-color: var(--ink-primary);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 200ms var(--ease-out);
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--ink-primary);
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .bag-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 8px 16px;
+        background-color: var(--accent-matte);
+        color: var(--accent-contrast);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        border-radius: var(--radius-sharp);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
+      }
+
+      .bag-trigger:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .bag-trigger:active {
+        transform: scale(0.98);
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sharp);
+        color: var(--ink-primary);
+      }
+
+      @media (min-width: 768px) {
+        .menu-toggle {
+          display: none;
+        }
+      }
+
+      /* Menú móvil desplegable */
+      .mobile-menu {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        z-index: 39;
+        background-color: var(--bg-canvas);
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 16px 20px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transform: translateY(-110%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 240ms var(--ease-out), opacity 200ms var(--ease-out);
+      }
+
+      .mobile-menu.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-menu a {
+        display: block;
+        padding: 14px 4px;
+        font-size: 1.05rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .mobile-menu a:last-child {
+        border-bottom: none;
+      }
+
+      /* =====================================================================
+         Hero Editorial con Tipografía Cinética 3D
+         ===================================================================== */
+      .hero {
+        padding-top: 28px;
+        padding-bottom: 56px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      @media (min-width: 1024px) {
+        .hero {
+          padding-top: 40px;
+          padding-bottom: 72px;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: stretch;
+      }
+
+      @media (min-width: 960px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+          gap: 48px;
+          align-items: stretch;
+        }
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      .hero-kicker {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+        letter-spacing: 0.02em;
+        margin: 0;
+      }
+
+      /* Escenario 3D interactivo para la palabra clave VÉRTICE */
+      .kinetic-stage {
+        perspective: 1100px;
+        perspective-origin: 50% 45%;
+        padding-block: 6px 10px;
+      }
+
+      .kinetic-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(3.35rem, 11vw, 7.6rem);
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        color: var(--ink-primary);
+        transform-style: preserve-3d;
+        transform: rotateX(var(--tilt-x, 4deg)) rotateY(var(--tilt-y, -5deg));
+        transition: transform 280ms var(--ease-out);
+        will-change: transform;
+        user-select: none;
+        animation: kineticBreathe 7s ease-in-out infinite;
+      }
+
+      /* Extrusión tridimensional sutil en planos mate */
+      .kinetic-layer-wrap {
+        position: relative;
+        display: inline-block;
+        transform-style: preserve-3d;
+      }
+
+      .kinetic-front {
+        position: relative;
+        display: block;
+        transform: translateZ(18px);
+        text-shadow:
+          1px 1px 0 #d9d9d3,
+          2px 2px 0 #cfcfc8,
+          3px 3px 0 #c5c5bd,
+          4px 4px 0 #bbbbaf,
+          0 16px 32px rgba(20, 20, 19, 0.08);
+      }
+
+      .kinetic-letter {
+        display: inline-block;
+        transform-origin: center bottom;
+        animation: letterLift 5.8s ease-in-out infinite;
+      }
+
+      .kinetic-letter:nth-child(2) { animation-delay: 0.14s; }
+      .kinetic-letter:nth-child(3) { animation-delay: 0.28s; }
+      .kinetic-letter:nth-child(4) { animation-delay: 0.42s; }
+      .kinetic-letter:nth-child(5) { animation-delay: 0.56s; }
+      .kinetic-letter:nth-child(6) { animation-delay: 0.7s; }
+      .kinetic-letter:nth-child(7) { animation-delay: 0.84s; }
+
+      @keyframes kineticBreathe {
+        0%, 100% {
+          transform: rotateX(var(--tilt-x, 4deg)) rotateY(var(--tilt-y, -5deg)) translateY(0px);
+        }
+        50% {
+          transform: rotateX(calc(var(--tilt-x, 4deg) + 2deg)) rotateY(calc(var(--tilt-y, -5deg) + 2.5deg)) translateY(-4px);
+        }
+      }
+
+      @keyframes letterLift {
+        0%, 100% { transform: translateZ(0px); }
+        50% { transform: translateZ(12px) translateY(-2px); }
+      }
+
+      .hero-headline {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        max-width: 24ch;
+        text-wrap: balance;
+      }
+
+      .hero-description {
+        margin: 0;
+        font-size: 0.975rem;
+        line-height: 1.65;
+        color: var(--ink-secondary);
+        max-width: 54ch;
+      }
+
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 12px 24px;
+        background-color: var(--accent-matte);
+        color: var(--accent-contrast);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: var(--radius-sharp);
+        white-space: nowrap;
+        transition: background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.985);
+      }
+
+      .btn-text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-primary);
+        text-decoration: none;
+        border-bottom: 1px solid var(--ink-primary);
+        padding-bottom: 2px;
+        white-space: nowrap;
+        transition: opacity 180ms var(--ease-out);
+      }
+
+      .btn-text-link:hover {
+        opacity: 0.65;
+      }
+
+      /* Métricas / datos editoriales al pie del hero */
+      .hero-specs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .spec-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .spec-value {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .spec-label {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      /* Fotografía principal del hero */
+      .hero-media {
+        position: relative;
+        background-color: var(--bg-surface);
+        border-radius: var(--radius-sharp);
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+        max-height: 620px;
+        width: 100%;
+      }
+
+      @media (min-width: 960px) {
+        .hero-media {
+          aspect-ratio: auto;
+          height: 100%;
+          min-height: 540px;
+          max-height: 660px;
+        }
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 600ms var(--ease-out);
+      }
+
+      .hero-media:hover img {
+        transform: scale(1.025);
+      }
+
+      .hero-media-caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 40px 20px 18px;
+        background: linear-gradient(to top, rgba(20, 20, 19, 0.78), rgba(20, 20, 19, 0));
+        color: #f7f7f5;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .hero-media-caption strong {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .hero-media-caption span {
+        font-size: 0.78rem;
+        color: rgba(247, 247, 245, 0.85);
+      }
+
+      .hero-caption-action {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #f7f7f5;
+        border-bottom: 1px solid rgba(247, 247, 245, 0.75);
+        padding-bottom: 2px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* =====================================================================
+         Catálogo Editorial — Filtro por categoría y tarjetas de producto
+         ===================================================================== */
+      .catalog-section {
+        padding-block: 64px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      @media (min-width: 1024px) {
+        .catalog-section {
+          padding-block: 88px;
+        }
+      }
+
+      .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin-bottom: 36px;
+      }
+
+      @media (min-width: 768px) {
+        .section-header {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+          margin-bottom: 44px;
+        }
+      }
+
+      .section-eyebrow {
+        margin: 0 0 8px;
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+
+      /* Barra de filtros interactivos */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .filter-btn {
+        min-height: 40px;
+        padding: 8px 16px;
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        border: 1px solid transparent;
+        border-radius: var(--radius-sharp);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+          border-color 180ms var(--ease-out);
+      }
+
+      .filter-btn:hover {
+        color: var(--ink-primary);
+        border-color: var(--border-hairline);
+      }
+
+      .filter-btn.is-active {
+        background-color: var(--accent-matte);
+        color: var(--accent-contrast);
+        border-color: var(--accent-matte);
+      }
+
+      .catalog-meta-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+      }
+
+      /* Grid de productos: 1 col móvil, 2 col tablet, 3 col escritorio */
+      .product-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px 24px;
+      }
+
+      @media (min-width: 640px) {
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 40px 24px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .product-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 48px 32px;
+        }
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: transform 220ms var(--ease-out);
+      }
+
+      .product-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .product-card.is-hidden {
+        display: none;
+      }
+
+      .product-media {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        background-color: var(--bg-surface);
+        border-radius: var(--radius-sharp);
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+
+      .product-media-btn {
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+
+      .product-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 480ms var(--ease-out);
+      }
+
+      .product-card:hover .product-media img {
+        transform: scale(1.035);
+      }
+
+      /* Respaldo visual si alguna imagen no carga */
+      .img-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(155deg, #ecece7 0%, #e1e1da 100%);
+        color: var(--ink-secondary);
+        padding: 24px;
+        text-align: center;
+        font-size: 0.85rem;
+      }
+
+      .quick-view-trigger {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        min-height: 40px;
+        background-color: rgba(247, 247, 245, 0.94);
+        color: var(--ink-primary);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sharp);
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out),
+          background-color 160ms var(--ease-out);
+      }
+
+      @media (hover: none) {
+        .quick-view-trigger {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .product-media:hover .quick-view-trigger,
+      .product-media:focus-within .quick-view-trigger {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .quick-view-trigger:hover {
+        background-color: #ffffff;
+      }
+
+      .product-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 8px;
+      }
+
+      .product-meta {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .product-row-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .product-name {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink-primary);
+      }
+
+      .product-price {
+        font-size: 0.95rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .product-color {
+        font-size: 0.8125rem;
+        color: var(--ink-secondary);
+        margin: 0;
+      }
+
+      /* Selector de tallas inline */
+      .size-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 6px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .size-group {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .size-btn {
+        min-width: 36px;
+        min-height: 36px;
+        padding-inline: 8px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sharp);
+        color: var(--ink-secondary);
+        background-color: transparent;
+        transition: all 150ms var(--ease-out);
+      }
+
+      .size-btn:hover {
+        border-color: var(--ink-primary);
+        color: var(--ink-primary);
+      }
+
+      .size-btn.is-selected {
+        background-color: var(--accent-matte);
+        color: var(--accent-contrast);
+        border-color: var(--accent-matte);
+      }
+
+      .add-btn {
+        margin-top: 10px;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        background-color: var(--accent-matte);
+        color: var(--accent-contrast);
+        font-size: 0.84rem;
+        font-weight: 600;
+        border-radius: var(--radius-sharp);
+        transition: background-color 180ms var(--ease-out), transform 120ms var(--ease-out);
+      }
+
+      .add-btn:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .add-btn:active {
+        transform: scale(0.99);
+      }
+
+      .add-btn.is-added {
+        background-color: #2f3b32;
+      }
+
+      /* =====================================================================
+         Guía de Cortes / Filosofía de Patronaje
+         ===================================================================== */
+      .cuts-section {
+        padding-block: 64px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      @media (min-width: 1024px) {
+        .cuts-section {
+          padding-block: 88px;
+        }
+      }
+
+      .cuts-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-top: 40px;
+      }
+
+      @media (min-width: 768px) {
+        .cuts-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 36px;
+        }
+      }
+
+      .cut-column {
+        padding-top: 20px;
+        border-top: 1px solid var(--ink-primary);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .cut-index {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      .cut-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .cut-desc {
+        margin: 0;
+        font-size: 0.925rem;
+        color: var(--ink-secondary);
+        line-height: 1.65;
+      }
+
+      .cut-specs {
+        margin: 6px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.82rem;
+        color: var(--ink-secondary);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .cut-specs li {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .cut-specs span:first-child {
+        color: var(--ink-muted);
+      }
+
+      /* =====================================================================
+         Taller / Nota de Marca
+         ===================================================================== */
+      .editorial-band {
+        padding-block: 64px;
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .editorial-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      @media (min-width: 860px) {
+        .editorial-grid {
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+          gap: 56px;
+        }
+      }
+
+      .editorial-quote {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        max-width: 24ch;
+        text-wrap: balance;
+      }
+
+      .editorial-details {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .editorial-details p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--ink-secondary);
+        line-height: 1.65;
+      }
+
+      /* =====================================================================
+         Footer
+         ===================================================================== */
+      .site-footer {
+        padding-block: 48px 36px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-bottom: 36px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      @media (min-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 1.4fr 1fr 1fr;
+          gap: 48px;
+        }
+      }
+
+      .footer-brand {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.1rem;
+        letter-spacing: 0.14em;
+        margin: 0 0 12px;
+      }
+
+      .footer-copy {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+        max-width: 38ch;
+      }
+
+      .footer-heading {
+        margin: 0 0 12px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+
+      .footer-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+      }
+
+      .footer-list a {
+        text-decoration: none;
+        transition: color 160ms var(--ease-out);
+      }
+
+      .footer-list a:hover {
+        color: var(--ink-primary);
+      }
+
+      .footer-bottom {
+        padding-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      @media (min-width: 640px) {
+        .footer-bottom {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+      }
+
+      /* =====================================================================
+         Modal de Vista Rápida
+         ===================================================================== */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background-color: rgba(20, 20, 19, 0.45);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms var(--ease-out);
+      }
+
+      .overlay.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-wrap {
+        position: fixed;
+        inset: 0;
+        z-index: 65;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        pointer-events: none;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 820px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background-color: var(--bg-canvas);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sharp);
+        display: grid;
+        grid-template-columns: 1fr;
+        position: relative;
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+        transition: opacity 240ms var(--ease-out), transform 260ms var(--ease-out);
+        pointer-events: none;
+      }
+
+      @media (min-width: 720px) {
+        .modal-card {
+          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        }
+      }
+
+      .modal-card.is-open {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(247, 247, 245, 0.92);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sharp);
+        color: var(--ink-primary);
+        transition: background-color 150ms var(--ease-out);
+      }
+
+      .modal-close:hover {
+        background-color: #ffffff;
+      }
+
+      .modal-media {
+        background-color: var(--bg-surface);
+        aspect-ratio: 3 / 4;
+      }
+
+      @media (min-width: 720px) {
+        .modal-media {
+          aspect-ratio: auto;
+          height: 100%;
+          min-height: 480px;
+        }
+      }
+
+      .modal-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .modal-content {
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      @media (min-width: 720px) {
+        .modal-content {
+          padding: 36px 32px;
+        }
+      }
+
+      .modal-title {
+        margin: 6px 0 8px;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .modal-price {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin: 0 0 14px;
+      }
+
+      .modal-desc {
+        margin: 0 0 18px;
+        font-size: 0.9rem;
+        color: var(--ink-secondary);
+        line-height: 1.65;
+      }
+
+      .modal-specs {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.82rem;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .modal-specs li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .modal-specs span:first-child {
+        color: var(--ink-muted);
+      }
+
+      .modal-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .modal-label {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        margin-bottom: 6px;
+        display: block;
+      }
+
+      .qty-stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sharp);
+      }
+
+      .qty-stepper button {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        color: var(--ink-primary);
+        transition: background-color 140ms var(--ease-out);
+      }
+
+      .qty-stepper button:hover {
+        background-color: var(--bg-surface);
+      }
+
+      .qty-stepper span {
+        min-width: 36px;
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      /* =====================================================================
+         Carrito Lateral Deslizable (Drawer)
+         ===================================================================== */
+      .cart-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 70;
+        width: min(100vw, 420px);
+        background-color: var(--bg-canvas);
+        border-left: 1px solid var(--border-hairline);
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 300ms var(--ease-out);
+      }
+
+      .cart-drawer.is-open {
+        transform: translateX(0);
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .drawer-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .drawer-close {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sharp);
+        transition: background-color 150ms var(--ease-out);
+      }
+
+      .drawer-close:hover {
+        background-color: var(--bg-surface);
+      }
+
+      .shipping-bar {
+        padding: 12px 24px;
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 0.8rem;
+        color: var(--ink-secondary);
+      }
+
+      .shipping-track {
+        height: 2px;
+        background-color: rgba(20, 20, 19, 0.14);
+        margin-top: 8px;
+        overflow: hidden;
+      }
+
+      .shipping-fill {
+        height: 100%;
+        background-color: var(--ink-primary);
+        width: 0%;
+        transition: width 320ms var(--ease-out);
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px 24px;
+      }
+
+      .cart-empty {
+        padding: 56px 12px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        color: var(--ink-secondary);
+      }
+
+      .cart-empty p {
+        margin: 0;
+        font-size: 0.92rem;
+      }
+
+      .cart-item {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 16px;
+        padding-block: 16px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .cart-item-thumb {
+        width: 76px;
+        aspect-ratio: 3 / 4;
+        background-color: var(--bg-surface);
+        border-radius: var(--radius-sharp);
+        overflow: hidden;
+      }
+
+      .cart-item-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .cart-item-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .cart-item-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .cart-item-title {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .cart-item-price {
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .cart-item-meta {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .cart-item-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .cart-remove {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        border-bottom: 1px solid transparent;
+        padding-block: 4px;
+        transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+      }
+
+      .cart-remove:hover {
+        color: var(--ink-primary);
+        border-bottom-color: var(--ink-primary);
+      }
+
+      .drawer-footer {
+        padding: 20px 24px 24px;
+        border-top: 1px solid var(--border-hairline);
+        background-color: var(--bg-canvas);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+      }
+
+      .summary-row.is-total {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+        padding-top: 10px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .whatsapp-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 20px;
+        background-color: var(--accent-matte);
+        color: var(--accent-contrast);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: var(--radius-sharp);
+        transition: background-color 180ms var(--ease-out), opacity 180ms var(--ease-out);
+      }
+
+      .whatsapp-btn:hover {
+        background-color: var(--whatsapp-hover);
+      }
+
+      .whatsapp-btn[aria-disabled='true'] {
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      .drawer-note {
+        margin: 0;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      /* =====================================================================
+         Aviso flotante (Toast)
+         ===================================================================== */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        z-index: 80;
+        transform: translateX(-50%) translateY(16px);
+        background-color: var(--accent-matte);
+        color: var(--accent-contrast);
+        padding: 12px 20px;
+        border-radius: var(--radius-sharp);
+        font-size: 0.84rem;
+        font-weight: 500;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+        max-width: calc(100vw - 32px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* =====================================================================
+         Animaciones suaves de entrada al hacer scroll
+         ===================================================================== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Respeto estricto a prefers-reduced-motion */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .kinetic-title,
+        .kinetic-letter {
+          animation: none !important;
+          transform: none !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cabecera fija de 3 zonas -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand-wordmark">VÉRTICE</a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#coleccion">Colección</a>
+          <a href="#cortes">Cortes</a>
+          <a href="#taller">Taller</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="bag-trigger tabular"
+            id="open-cart-btn"
+            aria-label="Abrir bolsa de compras"
+            aria-controls="cart-drawer"
+            aria-expanded="false"
+          >
+            <span>Bolsa</span>
+            <span id="header-cart-count">(0)</span>
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle-btn"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7" />
+              <line x1="3" y1="17" x2="21" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menú desplegable móvil -->
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Navegación móvil">
+      <a href="#coleccion">Colección</a>
+      <a href="#cortes">Cortes</a>
+      <a href="#taller">Taller</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <main id="inicio">
+      <!-- =================================================================
+           Hero editorial con tipografía cinética 3D
+           ================================================================= -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <span>Colección 04</span>
+              <span aria-hidden="true">·</span>
+              <span>Madrid / Producción limitada</span>
+            </p>
+
+            <div class="kinetic-stage" id="kinetic-stage">
+              <h1 class="kinetic-title" id="kinetic-title" aria-label="VÉRTICE">
+                <span class="kinetic-layer-wrap" aria-hidden="true">
+                  <span class="kinetic-front">
+                    <span class="kinetic-letter">V</span><span class="kinetic-letter">É</span><span class="kinetic-letter">R</span><span class="kinetic-letter">T</span><span class="kinetic-letter">I</span><span class="kinetic-letter">C</span><span class="kinetic-letter">E</span>
+                  </span>
+                </span>
+              </h1>
+            </div>
+
+            <div>
+              <h2 class="hero-headline">Patronaje urbano de líneas limpias y proporciones precisas.</h2>
+              <p class="hero-description" style="margin-top: 14px;">
+                Prendas esenciales pensadas para el movimiento diario. Tejidos de alto gramaje en acabado mate y siluetas Slim Fit, Tapered Slim y Overshirt confeccionadas para durar temporadas.
+              </p>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#coleccion" class="btn-primary">
+                <span>Explorar colección</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#cortes" class="btn-text-link">Ver guía de cortes</a>
+            </div>
+
+            <div class="hero-specs tabular">
+              <div class="spec-item">
+                <span class="spec-value">6 prendas</span>
+                <span class="spec-label">Edición cápsula</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-value">240–340 gsm</span>
+                <span class="spec-label">Algodón y gabardina</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-value">24–48 h</span>
+                <span class="spec-label">Pedido por WhatsApp</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-media" style="margin: 0;">
+            <img
+              src="/src/assets/images/vertice_overshirt_negro_1798668649309.jpg"
+              alt="Modelo vistiendo la Overshirt Gabardina Estructurada en negro mate de VÉRTICE"
+              referrerpolicy="no-referrer"
+              loading="eager"
+              onerror="handleImageError(this, 'Overshirt Gabardina')"
+            />
+            <figcaption class="hero-media-caption">
+              <div>
+                <strong>Overshirt Gabardina Estructurada</strong>
+                <span>Negro mate · 148 €</span>
+              </div>
+              <button type="button" class="hero-caption-action" data-quick-view="overshirt-negro">
+                Vista rápida
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           Catálogo de 6 prendas con filtro por categoría y selector de talla
+           ================================================================= -->
+      <section class="catalog-section" id="coleccion">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-eyebrow">Selección actual · Temporada continua</p>
+              <h2 class="section-title">Colección permanente</h2>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filtrar por categoría">
+              <button type="button" class="filter-btn is-active" data-filter="todos" role="tab" aria-selected="true">
+                Todos
+              </button>
+              <button type="button" class="filter-btn" data-filter="camisetas" role="tab" aria-selected="false">
+                Camisetas
+              </button>
+              <button type="button" class="filter-btn" data-filter="pantalones" role="tab" aria-selected="false">
+                Pantalones
+              </button>
+              <button type="button" class="filter-btn" data-filter="chaquetas" role="tab" aria-selected="false">
+                Chaquetas
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-meta-line tabular">
+            <span id="catalog-count">6 prendas disponibles</span>
+            <span>Envío sin costo desde 120 €</span>
+          </div>
+
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           Arquitectura de cortes
+           ================================================================= -->
+      <section class="cuts-section" id="cortes">
+        <div class="container">
+          <div class="reveal">
+            <p class="section-eyebrow">Patronaje y proporciones</p>
+            <h2 class="section-title">Tres siluetas base</h2>
+          </div>
+
+          <div class="cuts-grid">
+            <article class="cut-column reveal">
+              <span class="cut-index tabular">01.</span>
+              <h3 class="cut-title">Slim Fit</h3>
+              <p class="cut-desc">
+                Hombro definido, manga ceñida al bíceps y caída recta sobre el torso. Evita excesos de tela bajo chaquetas y sobrecamisas.
+              </p>
+              <ul class="cut-specs tabular">
+                <li><span>Gramaje</span><span>240 gsm</span></li>
+                <li><span>Tejido</span><span>Algodón orgánico peinado</span></li>
+                <li><span>Cuello</span><span>Canalé doble de 2,2 cm</span></li>
+              </ul>
+            </article>
+
+            <article class="cut-column reveal">
+              <span class="cut-index tabular">02.</span>
+              <h3 class="cut-title">Tapered Slim</h3>
+              <p class="cut-desc">
+                Amplitud justa en cadera y muslo que se estrecha progresivamente hacia el tobillo para mantener un perfil limpio con zapatillas o botines.
+              </p>
+              <ul class="cut-specs tabular">
+                <li><span>Gramaje</span><span>285–310 gsm</span></li>
+                <li><span>Tiro</span><span>Medio-alto anatómico</span></li>
+                <li><span>Acabado</span><span>Pliegue planchado / Pinzas</span></li>
+              </ul>
+            </article>
+
+            <article class="cut-column reveal">
+              <span class="cut-index tabular">03.</span>
+              <h3 class="cut-title">Overshirt</h3>
+              <p class="cut-desc">
+                Capa intermedia estructurada con bolsillos arquitectónicos y botonadura mate oculta o vista. Sustituye a la chaqueta ligera en entretiempo.
+              </p>
+              <ul class="cut-specs tabular">
+                <li><span>Gramaje</span><span>320–340 gsm</span></li>
+                <li><span>Construcción</span><span>Costura francesa interior</span></li>
+                <li><span>Cierre</span><span>Corozo mate tonal</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           Nota del taller / filosofía editorial
+           ================================================================= -->
+      <section class="editorial-band" id="taller">
+        <div class="container editorial-grid reveal">
+          <blockquote class="editorial-quote">
+            “Reducimos el ruido visual para que el peso del tejido y la línea del hombro hablen primero.”
+          </blockquote>
+          <div class="editorial-details">
+            <p>
+              Cada prenda de VÉRTICE se produce en series cortas con tejidos seleccionados de proveedores europeos. Sin logotipos visibles en el exterior, sin temporadas desechables.
+            </p>
+            <p>
+              Todos los pedidos se confirman directamente por WhatsApp para asesorarte con medidas exactas de pecho, largo o entrepierna antes de despachar tu envío.
+            </p>
+            <div>
+              <a
+                href="https://wa.me/34600123456?text=Hola%20V%C3%89RTICE%2C%20quisiera%20asesor%C3%ADa%20sobre%20tallas%20y%20disponibilidad."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-text-link"
+              >
+                Consultar medidas por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer limpio -->
+    <footer class="site-footer" id="contacto">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-brand">VÉRTICE</p>
+            <p class="footer-copy">
+              Ropa urbana esencial enfocada en patronaje contemporáneo, tejidos mate y producción responsable en tiradas cortas.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Explorar</h3>
+            <ul class="footer-list">
+              <li><a href="#coleccion">Colección permanente</a></li>
+              <li><a href="#cortes">Guía de cortes</a></li>
+              <li><a href="#taller">Sobre el taller</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Atención directa</h3>
+            <ul class="footer-list tabular">
+              <li>
+                <a
+                  href="https://wa.me/34600123456"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp: +34 600 123 456
+                </a>
+              </li>
+              <li>Envíos en 24–48 h laborables</li>
+              <li>Cambios de talla sin costo (15 días)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 VÉRTICE. Marca ficticia de demostración.</span>
+          <span>Precios con impuestos incluidos · EUR</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Backdrop compartido para modal y drawer -->
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+    <!-- Modal de Vista Rápida -->
+    <div class="modal-wrap" aria-live="polite">
+      <div
+        class="modal-card"
+        id="quick-view-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-product-title"
+        aria-hidden="true"
+      >
+        <button type="button" class="modal-close" id="close-modal-btn" aria-label="Cerrar vista rápida">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="modal-media" id="modal-media"></div>
+
+        <div class="modal-content">
+          <div>
+            <p class="product-meta" id="modal-meta"></p>
+            <h2 class="modal-title" id="modal-product-title"></h2>
+            <p class="modal-price tabular" id="modal-price"></p>
+            <p class="modal-desc" id="modal-desc"></p>
+            <ul class="modal-specs tabular" id="modal-specs"></ul>
+          </div>
+
+          <div class="modal-controls">
+            <div>
+              <span class="modal-label">Selecciona tu talla</span>
+              <div class="size-group" id="modal-sizes"></div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="qty-stepper" aria-label="Cantidad">
+                <button type="button" id="modal-qty-dec" aria-label="Reducir cantidad">−</button>
+                <span class="tabular" id="modal-qty-val">1</span>
+                <button type="button" id="modal-qty-inc" aria-label="Aumentar cantidad">+</button>
+              </div>
+              <button type="button" class="add-btn" id="modal-add-btn" style="margin-top: 0;">
+                Añadir a la bolsa
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carrito Lateral Deslizable (Drawer) -->
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-drawer-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <h2 class="drawer-title tabular" id="cart-drawer-title">Tu bolsa (0)</h2>
+        <button type="button" class="drawer-close" id="close-cart-btn" aria-label="Cerrar bolsa">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="shipping-bar tabular" id="shipping-bar">
+        <span id="shipping-text">Añade 120 € para envío sin costo.</span>
+        <div class="shipping-track" aria-hidden="true">
+          <div class="shipping-fill" id="shipping-fill"></div>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="cart-items-container"></div>
+
+      <div class="drawer-footer">
+        <div class="summary-row tabular">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">0 €</span>
+        </div>
+        <div class="summary-row tabular">
+          <span>Envío estimado</span>
+          <span id="cart-shipping">—</span>
+        </div>
+        <div class="summary-row is-total tabular">
+          <span>Total estimado</span>
+          <span id="cart-total">0 €</span>
+        </div>
+
+        <a
+          id="whatsapp-order-btn"
+          class="whatsapp-btn"
+          href="https://wa.me/34600123456"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-disabled="true"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <span>Pedir por WhatsApp</span>
+        </a>
+
+        <p class="drawer-note">
+          Al pulsar se abrirá WhatsApp con el resumen de tu pedido listo para confirmar.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Notificación breve (Toast) -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      /* =====================================================================
+         VÉRTICE — Lógica Vanilla JS
+         Catálogo, filtros, vista rápida, carrito persistente y enlace WhatsApp
+         ===================================================================== */
+      (function () {
+        'use strict';
+
+        // Número de WhatsApp de ejemplo (código de país + número sin espacios ni +)
+        const WHATSAPP_NUMBER = '34600123456';
+        const FREE_SHIPPING_THRESHOLD = 120;
+        const SHIPPING_FEE = 6;
+        const STORAGE_KEY = 'vertice_cart_v1';
+
+        // Datos realistas para las 6 prendas del catálogo
+        const PRODUCTS = [
+          {
+            id: 'camiseta-negro',
+            name: 'Camiseta Estructura',
+            category: 'camisetas',
+            categoryLabel: 'Camiseta',
+            fit: 'Slim Fit',
+            color: 'Negro mate',
+            price: 48,
+            weight: '240 gsm',
+            composition: '100 % algodón orgánico peinado',
+            origin: 'Confeccionada en Portugal',
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: '/src/assets/images/vertice_camiseta_negro_1798668646877.jpg',
+            alt: 'Camiseta Estructura Slim Fit en color negro mate',
+            description:
+              'Punto grueso de caída limpia con cuello acanalado doble que conserva su forma lavado tras lavado. Hombro ligeramente ajustado para usar sola o bajo sobrecamisa.',
+          },
+          {
+            id: 'camiseta-hueso',
+            name: 'Camiseta Esencial Ribete',
+            category: 'camisetas',
+            categoryLabel: 'Camiseta',
+            fit: 'Slim Fit',
+            color: 'Hueso',
+            price: 46,
+            weight: '240 gsm',
+            composition: '100 % algodón orgánico peinado',
+            origin: 'Confeccionada en Portugal',
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: '/src/assets/images/vertice_camiseta_hueso_1798668647077.jpg',
+            alt: 'Camiseta Esencial Ribete Slim Fit en color hueso',
+            description:
+              'Versión luminosa en tono hueso sin blanquear. Tejido opaco de alta densidad que define la línea del torso sin adherirse en exceso.',
+          },
+          {
+            id: 'pantalon-carbon',
+            name: 'Pantalón Técnico Pliegue',
+            category: 'pantalones',
+            categoryLabel: 'Pantalón',
+            fit: 'Tapered Slim',
+            color: 'Gris carbón',
+            price: 98,
+            weight: '285 gsm',
+            composition: '68 % poliéster reciclado · 28 % viscosa · 4 % elastano',
+            origin: 'Confeccionado en España',
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: '/src/assets/images/vertice_pantalon_carbon_1798668647511.jpg',
+            alt: 'Pantalón Técnico Pliegue Tapered Slim en gris carbón',
+            description:
+              'Silueta sastre pensada para el ritmo urbano. Raya frontal marcada, resistencia a las arrugas y elasticidad sutil para máxima comodidad todo el día.',
+          },
+          {
+            id: 'pantalon-piedra',
+            name: 'Pantalón Sarga Pinza',
+            category: 'pantalones',
+            categoryLabel: 'Pantalón',
+            fit: 'Tapered Slim',
+            color: 'Oliva piedra',
+            price: 104,
+            weight: '310 gsm',
+            composition: '98 % algodón sarga · 2 % elastano',
+            origin: 'Confeccionado en España',
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: '/src/assets/images/vertice_pantalon_piedra_1798668649059.jpg',
+            alt: 'Pantalón Sarga Pinza Tapered Slim en color oliva piedra',
+            description:
+              'Sarga compacta con pinzas delanteras que aportan espacio natural en la cadera y estrechan de forma limpia hacia el tobillo.',
+          },
+          {
+            id: 'overshirt-negro',
+            name: 'Overshirt Gabardina Estructurada',
+            category: 'chaquetas',
+            categoryLabel: 'Chaqueta',
+            fit: 'Overshirt',
+            color: 'Negro mate',
+            price: 148,
+            weight: '340 gsm',
+            composition: '100 % gabardina de algodón cepillado',
+            origin: 'Confeccionada en Portugal',
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: '/src/assets/images/vertice_overshirt_negro_1798668649309.jpg',
+            alt: 'Overshirt Gabardina Estructurada en negro mate',
+            description:
+              'Nuestra prenda insignia de entretiempo. Dos bolsillos de fuelle frontales, botones de corozo mate al tono y costuras interiores reforzadas.',
+          },
+          {
+            id: 'chaqueta-pizarra',
+            name: 'Overshirt Modular Cepillada',
+            category: 'chaquetas',
+            categoryLabel: 'Chaqueta',
+            fit: 'Overshirt',
+            color: 'Gris pizarra',
+            price: 156,
+            weight: '320 gsm',
+            composition: '60 % algodón · 40 % lana merino ligera',
+            origin: 'Confeccionada en Portugal',
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: '/src/assets/images/vertice_chaqueta_pizarra_1798668647558.jpg',
+            alt: 'Overshirt Modular Cepillada en gris pizarra',
+            description:
+              'Tapeta frontal oculta para un aspecto arquitectónico impecable. Tacto cálido cepillado y bolsillos laterales discretos en costura.',
+          },
+        ];
+
+        // Estado de la aplicación
+        const state = {
+          activeFilter: 'todos',
+          selectedSizes: {}, // { productId: 'M' }
+          cart: loadCart(), // [{ id, size, qty }]
+          modalProductId: null,
+          modalSize: 'M',
+          modalQty: 1,
+        };
+
+        // Talla inicial predeterminada por producto
+        PRODUCTS.forEach((p) => {
+          state.selectedSizes[p.id] = 'M';
+        });
+
+        // Referencias DOM
+        const productGrid = document.getElementById('product-grid');
+        const catalogCount = document.getElementById('catalog-count');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const headerCartCount = document.getElementById('header-cart-count');
+        const openCartBtn = document.getElementById('open-cart-btn');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartDrawerTitle = document.getElementById('cart-drawer-title');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartSubtotalEl = document.getElementById('cart-subtotal');
+        const cartShippingEl = document.getElementById('cart-shipping');
+        const cartTotalEl = document.getElementById('cart-total');
+        const shippingTextEl = document.getElementById('shipping-text');
+        const shippingFillEl = document.getElementById('shipping-fill');
+        const whatsappOrderBtn = document.getElementById('whatsapp-order-btn');
+        const overlay = document.getElementById('overlay');
+        const quickViewModal = document.getElementById('quick-view-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalMedia = document.getElementById('modal-media');
+        const modalMeta = document.getElementById('modal-meta');
+        const modalTitle = document.getElementById('modal-product-title');
+        const modalPrice = document.getElementById('modal-price');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalSpecs = document.getElementById('modal-specs');
+        const modalSizes = document.getElementById('modal-sizes');
+        const modalQtyDec = document.getElementById('modal-qty-dec');
+        const modalQtyInc = document.getElementById('modal-qty-inc');
+        const modalQtyVal = document.getElementById('modal-qty-val');
+        const modalAddBtn = document.getElementById('modal-add-btn');
+        const menuToggleBtn = document.getElementById('menu-toggle-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const toastEl = document.getElementById('toast');
+        const kineticStage = document.getElementById('kinetic-stage');
+        const kineticTitle = document.getElementById('kinetic-title');
+
+        let toastTimer = null;
+
+        // Exponer respaldo seguro para errores de carga de imagen
+        window.handleImageError = function (imgEl, label) {
+          const parent = imgEl.parentElement;
+          if (!parent) return;
+          const fallback = document.createElement('div');
+          fallback.className = 'img-fallback';
+          fallback.innerHTML =
+            '<strong style="font-family: var(--font-display); letter-spacing: 0.1em;">VÉRTICE</strong>' +
+            '<span>' + escapeHtml(label) + '</span>';
+          imgEl.replaceWith(fallback);
+        };
+
+        function escapeHtml(str) {
+          return String(str).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        }
+
+        function formatEuro(amount) {
+          return amount.toFixed(0) + ' €';
+        }
+
+        function loadCart() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch {
+            return [];
+          }
+        }
+
+        function saveCart() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+          } catch {
+            // Sin almacenamiento disponible, se mantiene en memoria
+          }
+        }
+
+        function showToast(message) {
+          toastEl.textContent = message;
+          toastEl.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove('is-visible');
+          }, 2400);
+        }
+
+        function getProductById(id) {
+          return PRODUCTS.find((p) => p.id === id) || null;
+        }
+
+        /* -----------------------------------------------------------------
+           Renderizado del catálogo
+           ----------------------------------------------------------------- */
+        function renderCatalog() {
+          productGrid.innerHTML = PRODUCTS.map((product) => {
+            const selectedSize = state.selectedSizes[product.id];
+            const isVisible =
+              state.activeFilter === 'todos' || product.category === state.activeFilter;
+
+            const sizesMarkup = product.sizes
+              .map(
+                (sz) =>
+                  '<button type="button" class="size-btn' +
+                  (sz === selectedSize ? ' is-selected' : '') +
+                  '" data-size-product="' +
+                  product.id +
+                  '" data-size-value="' +
+                  sz +
+                  '" aria-pressed="' +
+                  (sz === selectedSize ? 'true' : 'false') +
+                  '">' +
+                  sz +
+                  '</button>'
+              )
+              .join('');
+
+            return (
+              '<article class="product-card reveal is-visible' +
+              (isVisible ? '' : ' is-hidden') +
+              '" data-category="' +
+              product.category +
+              '" data-product-id="' +
+              product.id +
+              '">' +
+              '  <div class="product-media">' +
+              '    <button type="button" class="product-media-btn" data-quick-view="' +
+              product.id +
+              '" aria-label="Vista rápida de ' +
+              escapeHtml(product.name) +
+              '">' +
+              '      <img src="' +
+              product.image +
+              '" alt="' +
+              escapeHtml(product.alt) +
+              '" loading="lazy" referrerpolicy="no-referrer" onerror="handleImageError(this, \'' +
+              escapeHtml(product.name) +
+              '\')" />' +
+              '    </button>' +
+              '    <button type="button" class="quick-view-trigger" data-quick-view="' +
+              product.id +
+              '">Vista rápida</button>' +
+              '  </div>' +
+              '  <div class="product-body">' +
+              '    <div class="product-meta">' +
+              '      <span>' +
+              escapeHtml(product.categoryLabel) +
+              '</span>' +
+              '      <span aria-hidden="true">·</span>' +
+              '      <span>' +
+              escapeHtml(product.fit) +
+              '</span>' +
+              '    </div>' +
+              '    <div class="product-row-title">' +
+              '      <h3 class="product-name">' +
+              escapeHtml(product.name) +
+              '</h3>' +
+              '      <span class="product-price tabular">' +
+              formatEuro(product.price) +
+              '</span>' +
+              '    </div>' +
+              '    <p class="product-color">' +
+              escapeHtml(product.color) +
+              ' · ' +
+              escapeHtml(product.weight) +
+              '</p>' +
+              '    <div class="size-row">' +
+              '      <span style="font-size: 0.78rem; color: var(--ink-muted);">Talla</span>' +
+              '      <div class="size-group" role="group" aria-label="Tallas para ' +
+              escapeHtml(product.name) +
+              '">' +
+              sizesMarkup +
+              '      </div>' +
+              '    </div>' +
+              '    <button type="button" class="add-btn" data-add-id="' +
+              product.id +
+              '">Añadir a la bolsa</button>' +
+              '  </div>' +
+              '</article>'
+            );
+          }).join('');
+
+          updateCatalogCount();
+        }
+
+        function updateCatalogCount() {
+          const visible = PRODUCTS.filter(
+            (p) => state.activeFilter === 'todos' || p.category === state.activeFilter
+          ).length;
+          catalogCount.textContent =
+            visible === 1 ? '1 prenda disponible' : visible + ' prendas disponibles';
+        }
+
+        function applyFilter(category) {
+          state.activeFilter = category;
+          filterBtns.forEach((btn) => {
+            const active = btn.dataset.filter === category;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderCatalog();
+        }
+
+        /* -----------------------------------------------------------------
+           Carrito de compras y mensaje de WhatsApp
+           ----------------------------------------------------------------- */
+        function addToCart(productId, size, qty = 1, openDrawerAfter = false) {
+          const product = getProductById(productId);
+          if (!product) return;
+
+          const existing = state.cart.find((item) => item.id === productId && item.size === size);
+          if (existing) {
+            existing.qty += qty;
+          } else {
+            state.cart.push({ id: productId, size, qty });
+          }
+
+          saveCart();
+          renderCart();
+          showToast('Añadido: ' + product.name + ' (' + size + ')');
+
+          if (openDrawerAfter) {
+            openCartDrawer();
+          }
+        }
+
+        function updateCartQty(productId, size, delta) {
+          const idx = state.cart.findIndex((item) => item.id === productId && item.size === size);
+          if (idx === -1) return;
+
+          state.cart[idx].qty += delta;
+          if (state.cart[idx].qty <= 0) {
+            state.cart.splice(idx, 1);
+          }
+
+          saveCart();
+          renderCart();
+        }
+
+        function removeFromCart(productId, size) {
+          state.cart = state.cart.filter((item) => !(item.id === productId && item.size === size));
+          saveCart();
+          renderCart();
+        }
+
+        function buildWhatsAppUrl(subtotal, shipping, total) {
+          if (state.cart.length === 0) {
+            return 'https://wa.me/' + WHATSAPP_NUMBER;
+          }
+
+          const lines = ['Hola VÉRTICE, me gustaría confirmar el siguiente pedido:', ''];
+          state.cart.forEach((item) => {
+            const p = getProductById(item.id);
+            if (!p) return;
+            lines.push(
+              '• ' +
+                item.qty +
+                'x ' +
+                p.name +
+                ' (' +
+                p.color +
+                ', talla ' +
+                item.size +
+                ') — ' +
+                formatEuro(p.price * item.qty)
+            );
+          });
+          lines.push('');
+          lines.push('Subtotal: ' + formatEuro(subtotal));
+          lines.push('Envío: ' + (shipping === 0 ? 'Sin costo' : formatEuro(shipping)));
+          lines.push('Total estimado: ' + formatEuro(total));
+          lines.push('');
+          lines.push('Quedo atento para coordinar envío y pago.');
+
+          return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+        }
+
+        function renderCart() {
+          const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+          headerCartCount.textContent = '(' + totalItems + ')';
+          cartDrawerTitle.textContent = 'Tu bolsa (' + totalItems + ')';
+
+          if (state.cart.length === 0) {
+            cartItemsContainer.innerHTML =
+              '<div class="cart-empty">' +
+              '  <p>Tu bolsa está vacía por ahora.</p>' +
+              '  <button type="button" class="btn-text-link" id="empty-explore-btn">Ver colección</button>' +
+              '</div>';
+            cartSubtotalEl.textContent = '0 €';
+            cartShippingEl.textContent = '—';
+            cartTotalEl.textContent = '0 €';
+            shippingTextEl.textContent =
+              'Envío sin costo en pedidos desde ' + formatEuro(FREE_SHIPPING_THRESHOLD) + '.';
+            shippingFillEl.style.width = '0%';
+            whatsappOrderBtn.setAttribute('aria-disabled', 'true');
+            whatsappOrderBtn.href = 'https://wa.me/' + WHATSAPP_NUMBER;
+
+            const emptyBtn = document.getElementById('empty-explore-btn');
+            if (emptyBtn) {
+              emptyBtn.addEventListener('click', () => {
+                closeOverlays();
+                document.getElementById('coleccion').scrollIntoView({ behavior: 'smooth' });
+              });
+            }
+            return;
+          }
+
+          let subtotal = 0;
+
+          cartItemsContainer.innerHTML = state.cart
+            .map((item) => {
+              const p = getProductById(item.id);
+              if (!p) return '';
+              const lineTotal = p.price * item.qty;
+              subtotal += lineTotal;
+
+              return (
+                '<div class="cart-item">' +
+                '  <div class="cart-item-thumb">' +
+                '    <img src="' +
+                p.image +
+                '" alt="' +
+                escapeHtml(p.name) +
+                '" referrerpolicy="no-referrer" onerror="handleImageError(this, \'' +
+                escapeHtml(p.name) +
+                '\')" />' +
+                '  </div>' +
+                '  <div class="cart-item-info">' +
+                '    <div>' +
+                '      <div class="cart-item-top">' +
+                '        <h3 class="cart-item-title">' +
+                escapeHtml(p.name) +
+                '</h3>' +
+                '        <span class="cart-item-price tabular">' +
+                formatEuro(lineTotal) +
+                '</span>' +
+                '      </div>' +
+                '      <div class="cart-item-meta">' +
+                escapeHtml(p.color) +
+                ' · Talla ' +
+                escapeHtml(item.size) +
+                '</div>' +
+                '    </div>' +
+                '    <div class="cart-item-bottom">' +
+                '      <div class="qty-stepper" aria-label="Cantidad de ' +
+                escapeHtml(p.name) +
+                '">' +
+                '        <button type="button" data-cart-dec="' +
+                p.id +
+                '" data-cart-size="' +
+                item.size +
+                '" aria-label="Reducir cantidad">−</button>' +
+                '        <span class="tabular">' +
+                item.qty +
+                '</span>' +
+                '        <button type="button" data-cart-inc="' +
+                p.id +
+                '" data-cart-size="' +
+                item.size +
+                '" aria-label="Aumentar cantidad">+</button>' +
+                '      </div>' +
+                '      <button type="button" class="cart-remove" data-cart-remove="' +
+                p.id +
+                '" data-cart-size="' +
+                item.size +
+                '">Eliminar</button>' +
+                '    </div>' +
+                '  </div>' +
+                '</div>'
+              );
+            })
+            .join('');
+
+          const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+          const shipping = remaining === 0 ? 0 : SHIPPING_FEE;
+          const total = subtotal + shipping;
+          const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+
+          cartSubtotalEl.textContent = formatEuro(subtotal);
+          cartShippingEl.textContent = shipping === 0 ? 'Sin costo' : formatEuro(shipping);
+          cartTotalEl.textContent = formatEuro(total);
+          shippingFillEl.style.width = progress + '%';
+          shippingTextEl.textContent =
+            remaining === 0
+              ? 'Envío sin costo desbloqueado en tu pedido.'
+              : 'Añade ' + formatEuro(remaining) + ' más para envío sin costo.';
+
+          whatsappOrderBtn.removeAttribute('aria-disabled');
+          whatsappOrderBtn.href = buildWhatsAppUrl(subtotal, shipping, total);
+        }
+
+        /* -----------------------------------------------------------------
+           Apertura / cierre de overlays (Drawer y Vista Rápida)
+           ----------------------------------------------------------------- */
+        function openCartDrawer() {
+          quickViewModal.classList.remove('is-open');
+          quickViewModal.setAttribute('aria-hidden', 'true');
+          overlay.classList.add('is-open');
+          overlay.setAttribute('aria-hidden', 'false');
+          cartDrawer.classList.add('is-open');
+          cartDrawer.setAttribute('aria-hidden', 'false');
+          openCartBtn.setAttribute('aria-expanded', 'true');
+          document.body.classList.add('no-scroll');
+          closeCartBtn.focus({ preventScroll: true });
+        }
+
+        function openQuickView(productId) {
+          const product = getProductById(productId);
+          if (!product) return;
+
+          state.modalProductId = productId;
+          state.modalSize = state.selectedSizes[productId] || 'M';
+          state.modalQty = 1;
+
+          modalMedia.innerHTML =
+            '<img src="' +
+            product.image +
+            '" alt="' +
+            escapeHtml(product.alt) +
+            '" referrerpolicy="no-referrer" onerror="handleImageError(this, \'' +
+            escapeHtml(product.name) +
+            '\')" />';
+          modalMeta.innerHTML =
+            '<span>' +
+            escapeHtml(product.categoryLabel) +
+            '</span><span aria-hidden="true">·</span><span>' +
+            escapeHtml(product.fit) +
+            '</span>';
+          modalTitle.textContent = product.name;
+          modalPrice.textContent = formatEuro(product.price);
+          modalDesc.textContent = product.description;
+          modalSpecs.innerHTML =
+            '<li><span>Color</span><span>' +
+            escapeHtml(product.color) +
+            '</span></li>' +
+            '<li><span>Gramaje</span><span>' +
+            escapeHtml(product.weight) +
+            '</span></li>' +
+            '<li><span>Composición</span><span>' +
+            escapeHtml(product.composition) +
+            '</span></li>' +
+            '<li><span>Origen</span><span>' +
+            escapeHtml(product.origin) +
+            '</span></li>';
+
+          renderModalSizes(product);
+          modalQtyVal.textContent = '1';
+
+          cartDrawer.classList.remove('is-open');
+          cartDrawer.setAttribute('aria-hidden', 'true');
+          overlay.classList.add('is-open');
+          overlay.setAttribute('aria-hidden', 'false');
+          quickViewModal.classList.add('is-open');
+          quickViewModal.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('no-scroll');
+          closeModalBtn.focus({ preventScroll: true });
+        }
+
+        function renderModalSizes(product) {
+          modalSizes.innerHTML = product.sizes
+            .map(
+              (sz) =>
+                '<button type="button" class="size-btn' +
+                (sz === state.modalSize ? ' is-selected' : '') +
+                '" data-modal-size="' +
+                sz +
+                '" aria-pressed="' +
+                (sz === state.modalSize ? 'true' : 'false') +
+                '">' +
+                sz +
+                '</button>'
+            )
+            .join('');
+        }
+
+        function closeOverlays() {
+          overlay.classList.remove('is-open');
+          overlay.setAttribute('aria-hidden', 'true');
+          cartDrawer.classList.remove('is-open');
+          cartDrawer.setAttribute('aria-hidden', 'true');
+          quickViewModal.classList.remove('is-open');
+          quickViewModal.setAttribute('aria-hidden', 'true');
+          openCartBtn.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('no-scroll');
+        }
+
+        /* -----------------------------------------------------------------
+           Eventos delegados e interacciones
+           ----------------------------------------------------------------- */
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+        });
+
+        productGrid.addEventListener('click', (e) => {
+          const sizeBtn = e.target.closest('[data-size-product]');
+          if (sizeBtn) {
+            const pId = sizeBtn.dataset.sizeProduct;
+            const sz = sizeBtn.dataset.sizeValue;
+            state.selectedSizes[pId] = sz;
+            const card = sizeBtn.closest('.product-card');
+            card.querySelectorAll('.size-btn').forEach((b) => {
+              const selected = b.dataset.sizeValue === sz;
+              b.classList.toggle('is-selected', selected);
+              b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            });
+            return;
+          }
+
+          const addBtn = e.target.closest('[data-add-id]');
+          if (addBtn) {
+            const pId = addBtn.dataset.addId;
+            const sz = state.selectedSizes[pId] || 'M';
+            addToCart(pId, sz, 1, false);
+            const original = addBtn.textContent;
+            addBtn.textContent = 'Añadido (' + sz + ')';
+            addBtn.classList.add('is-added');
+            setTimeout(() => {
+              addBtn.textContent = original;
+              addBtn.classList.remove('is-added');
+            }, 1100);
+            return;
+          }
+
+          const qvBtn = e.target.closest('[data-quick-view]');
+          if (qvBtn) {
+            openQuickView(qvBtn.dataset.quickView);
+          }
+        });
+
+        // Vista rápida desde el hero
+        document.querySelectorAll('.hero [data-quick-view]').forEach((btn) => {
+          btn.addEventListener('click', () => openQuickView(btn.dataset.quickView));
+        });
+
+        // Controles dentro del modal
+        modalSizes.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-modal-size]');
+          if (!btn) return;
+          state.modalSize = btn.dataset.modalSize;
+          const product = getProductById(state.modalProductId);
+          if (product) renderModalSizes(product);
+        });
+
+        modalQtyDec.addEventListener('click', () => {
+          state.modalQty = Math.max(1, state.modalQty - 1);
+          modalQtyVal.textContent = String(state.modalQty);
+        });
+
+        modalQtyInc.addEventListener('click', () => {
+          state.modalQty = Math.min(10, state.modalQty + 1);
+          modalQtyVal.textContent = String(state.modalQty);
+        });
+
+        modalAddBtn.addEventListener('click', () => {
+          if (!state.modalProductId) return;
+          state.selectedSizes[state.modalProductId] = state.modalSize;
+          addToCart(state.modalProductId, state.modalSize, state.modalQty, true);
+          renderCatalog();
+        });
+
+        // Controles dentro del drawer
+        cartItemsContainer.addEventListener('click', (e) => {
+          const inc = e.target.closest('[data-cart-inc]');
+          if (inc) {
+            updateCartQty(inc.dataset.cartInc, inc.dataset.cartSize, 1);
+            return;
+          }
+          const dec = e.target.closest('[data-cart-dec]');
+          if (dec) {
+            updateCartQty(dec.dataset.cartDec, dec.dataset.cartSize, -1);
+            return;
+          }
+          const rem = e.target.closest('[data-cart-remove]');
+          if (rem) {
+            removeFromCart(rem.dataset.cartRemove, rem.dataset.cartSize);
+          }
+        });
+
+        openCartBtn.addEventListener('click', openCartDrawer);
+        closeCartBtn.addEventListener('click', closeOverlays);
+        closeModalBtn.addEventListener('click', closeOverlays);
+        overlay.addEventListener('click', closeOverlays);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeOverlays();
+            mobileMenu.classList.remove('is-open');
+            menuToggleBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Menú móvil
+        menuToggleBtn.addEventListener('click', () => {
+          const open = mobileMenu.classList.toggle('is-open');
+          menuToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.remove('is-open');
+            menuToggleBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        /* -----------------------------------------------------------------
+           Tipografía cinética 3D interactiva al mover el puntero
+           ----------------------------------------------------------------- */
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (kineticStage && kineticTitle && !prefersReduced) {
+          const heroEl = document.querySelector('.hero');
+          heroEl.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const rect = heroEl.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            const rotY = (nx * 14).toFixed(2);
+            const rotX = (-ny * 10 + 3).toFixed(2);
+            kineticTitle.style.setProperty('--tilt-x', rotX + 'deg');
+            kineticTitle.style.setProperty('--tilt-y', rotY + 'deg');
+          });
+
+          heroEl.addEventListener('pointerleave', () => {
+            kineticTitle.style.setProperty('--tilt-x', '4deg');
+            kineticTitle.style.setProperty('--tilt-y', '-5deg');
+          });
+        }
+
+        /* -----------------------------------------------------------------
+           Animaciones suaves al hacer scroll (IntersectionObserver)
+           ----------------------------------------------------------------- */
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && !prefersReduced) {
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+          );
+          revealEls.forEach((el) => observer.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+
+        // Inicialización
+        renderCatalog();
+        renderCart();
+      })();
+    </script>
+  </body>
+</html>
