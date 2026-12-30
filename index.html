@@ -2010,125 +2010,28 @@
     <!-- Notificación breve (Toast) -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script>
+    <script type="module">
       /* =====================================================================
-         VÉRTICE — Lógica Vanilla JS
-         Catálogo, filtros, vista rápida, carrito persistente y enlace WhatsApp
+         VÉRTICE — Lógica Vanilla JS (ES Module)
+         Consume los datos mockeados desde /src/data/mockData.js para mantener
+         la configuración y el catálogo desacoplados de la interfaz.
          ===================================================================== */
+      import {
+        STORE_CONFIG,
+        MOCK_PRODUCTS,
+        loadCatalogData,
+      } from '/src/data/mockData.js';
+
       (function () {
         'use strict';
 
-        // Número de WhatsApp de ejemplo (código de país + número sin espacios ni +)
-        const WHATSAPP_NUMBER = '34600123456';
-        const FREE_SHIPPING_THRESHOLD = 120;
-        const SHIPPING_FEE = 6;
-        const STORAGE_KEY = 'vertice_cart_v1';
+        const WHATSAPP_NUMBER = STORE_CONFIG.whatsappNumber;
+        const FREE_SHIPPING_THRESHOLD = STORE_CONFIG.freeShippingThreshold;
+        const SHIPPING_FEE = STORE_CONFIG.shippingFee;
+        const STORAGE_KEY = STORE_CONFIG.storageKey;
 
-        // Datos realistas para las 6 prendas del catálogo
-        const PRODUCTS = [
-          {
-            id: 'camiseta-negro',
-            name: 'Camiseta Estructura',
-            category: 'camisetas',
-            categoryLabel: 'Camiseta',
-            fit: 'Slim Fit',
-            color: 'Negro mate',
-            price: 48,
-            weight: '240 gsm',
-            composition: '100 % algodón orgánico peinado',
-            origin: 'Confeccionada en Portugal',
-            sizes: ['S', 'M', 'L', 'XL'],
-            image: '/src/assets/images/vertice_camiseta_negro_1798668646877.jpg',
-            alt: 'Camiseta Estructura Slim Fit en color negro mate',
-            description:
-              'Punto grueso de caída limpia con cuello acanalado doble que conserva su forma lavado tras lavado. Hombro ligeramente ajustado para usar sola o bajo sobrecamisa.',
-          },
-          {
-            id: 'camiseta-hueso',
-            name: 'Camiseta Esencial Ribete',
-            category: 'camisetas',
-            categoryLabel: 'Camiseta',
-            fit: 'Slim Fit',
-            color: 'Hueso',
-            price: 46,
-            weight: '240 gsm',
-            composition: '100 % algodón orgánico peinado',
-            origin: 'Confeccionada en Portugal',
-            sizes: ['S', 'M', 'L', 'XL'],
-            image: '/src/assets/images/vertice_camiseta_hueso_1798668647077.jpg',
-            alt: 'Camiseta Esencial Ribete Slim Fit en color hueso',
-            description:
-              'Versión luminosa en tono hueso sin blanquear. Tejido opaco de alta densidad que define la línea del torso sin adherirse en exceso.',
-          },
-          {
-            id: 'pantalon-carbon',
-            name: 'Pantalón Técnico Pliegue',
-            category: 'pantalones',
-            categoryLabel: 'Pantalón',
-            fit: 'Tapered Slim',
-            color: 'Gris carbón',
-            price: 98,
-            weight: '285 gsm',
-            composition: '68 % poliéster reciclado · 28 % viscosa · 4 % elastano',
-            origin: 'Confeccionado en España',
-            sizes: ['S', 'M', 'L', 'XL'],
-            image: '/src/assets/images/vertice_pantalon_carbon_1798668647511.jpg',
-            alt: 'Pantalón Técnico Pliegue Tapered Slim en gris carbón',
-            description:
-              'Silueta sastre pensada para el ritmo urbano. Raya frontal marcada, resistencia a las arrugas y elasticidad sutil para máxima comodidad todo el día.',
-          },
-          {
-            id: 'pantalon-piedra',
-            name: 'Pantalón Sarga Pinza',
-            category: 'pantalones',
-            categoryLabel: 'Pantalón',
-            fit: 'Tapered Slim',
-            color: 'Oliva piedra',
-            price: 104,
-            weight: '310 gsm',
-            composition: '98 % algodón sarga · 2 % elastano',
-            origin: 'Confeccionado en España',
-            sizes: ['S', 'M', 'L', 'XL'],
-            image: '/src/assets/images/vertice_pantalon_piedra_1798668649059.jpg',
-            alt: 'Pantalón Sarga Pinza Tapered Slim en color oliva piedra',
-            description:
-              'Sarga compacta con pinzas delanteras que aportan espacio natural en la cadera y estrechan de forma limpia hacia el tobillo.',
-          },
-          {
-            id: 'overshirt-negro',
-            name: 'Overshirt Gabardina Estructurada',
-            category: 'chaquetas',
-            categoryLabel: 'Chaqueta',
-            fit: 'Overshirt',
-            color: 'Negro mate',
-            price: 148,
-            weight: '340 gsm',
-            composition: '100 % gabardina de algodón cepillado',
-            origin: 'Confeccionada en Portugal',
-            sizes: ['S', 'M', 'L', 'XL'],
-            image: '/src/assets/images/vertice_overshirt_negro_1798668649309.jpg',
-            alt: 'Overshirt Gabardina Estructurada en negro mate',
-            description:
-              'Nuestra prenda insignia de entretiempo. Dos bolsillos de fuelle frontales, botones de corozo mate al tono y costuras interiores reforzadas.',
-          },
-          {
-            id: 'chaqueta-pizarra',
-            name: 'Overshirt Modular Cepillada',
-            category: 'chaquetas',
-            categoryLabel: 'Chaqueta',
-            fit: 'Overshirt',
-            color: 'Gris pizarra',
-            price: 156,
-            weight: '320 gsm',
-            composition: '60 % algodón · 40 % lana merino ligera',
-            origin: 'Confeccionada en Portugal',
-            sizes: ['S', 'M', 'L', 'XL'],
-            image: '/src/assets/images/vertice_chaqueta_pizarra_1798668647558.jpg',
-            alt: 'Overshirt Modular Cepillada en gris pizarra',
-            description:
-              'Tapeta frontal oculta para un aspecto arquitectónico impecable. Tacto cálido cepillado y bolsillos laterales discretos en costura.',
-          },
-        ];
+        // Catálogo activo (inicializado con datos mockeados; actualizable vía API)
+        let PRODUCTS = [...MOCK_PRODUCTS];
 
         // Estado de la aplicación
         const state = {
@@ -2140,10 +2043,15 @@
           modalQty: 1,
         };
 
-        // Talla inicial predeterminada por producto
-        PRODUCTS.forEach((p) => {
-          state.selectedSizes[p.id] = 'M';
-        });
+        function initDefaultSizes(products) {
+          products.forEach((p) => {
+            if (!state.selectedSizes[p.id]) {
+              state.selectedSizes[p.id] = p.sizes.includes('M') ? 'M' : p.sizes[0];
+            }
+          });
+        }
+
+        initDefaultSizes(PRODUCTS);
 
         // Referencias DOM
         const productGrid = document.getElementById('product-grid');
@@ -2794,9 +2702,23 @@
           revealEls.forEach((el) => el.classList.add('is-visible'));
         }
 
-        // Inicialización
-        renderCatalog();
-        renderCart();
+        // Inicialización (render inmediato + carga desde adaptador mock/API)
+        async function bootstrapStorefront() {
+          renderCatalog();
+          renderCart();
+
+          if (!STORE_CONFIG.useMockData) {
+            const data = await loadCatalogData();
+            if (Array.isArray(data.products) && data.products.length > 0) {
+              PRODUCTS = data.products;
+              initDefaultSizes(PRODUCTS);
+              renderCatalog();
+              renderCart();
+            }
+          }
+        }
+
+        bootstrapStorefront();
       })();
     </script>
   </body>
